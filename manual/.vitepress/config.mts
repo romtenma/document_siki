@@ -273,6 +273,10 @@ export default defineConfig({
           {
             "text": "画像URLの補正",
             "link": "/reference/media-url-rules"
+          },
+          {
+            "text": "サイトプラグインを作る",
+            "link": "/reference/site-plugin-development"
           }
         ]
       },

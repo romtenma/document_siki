@@ -92,6 +92,7 @@
 | 設定リファレンス | `manual/reference/settings.md` | 項目の意味、既定値、適用範囲を調べる | 専門 |
 | 外部ツールとの連携 | `manual/reference/external-integration.md` | 入出力・変換・外部サービスの利用条件を調べる | 専門 |
 | 画像URLの補正 | `manual/reference/media-url-rules.md` | ImageViewURLReplaceの対応範囲と書式を調べる | 専門 |
+| サイトプラグインを作る | `manual/reference/site-plugin-development.md` | SDK・API仕様を確認し、サイトプラグインやパッチプラグインを開発・公開する | 専門 |
 
 設定・コマンド一覧は静的な画面定義・表示用メタデータから生成しました。抽出範囲と制約は[詳細原稿の整備結果](detail-guide-results.md)を参照してください。意味・引数・実際の既定値や適用範囲の確認は引き続き行います。機能や外部連携の最終的な掲載範囲は、1.0.0での提供状況を確認して調整します。
 

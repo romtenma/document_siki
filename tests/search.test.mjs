@@ -24,6 +24,7 @@ const documents = await Promise.all([
   ['user-commands', 'customization/user-commands.md'],
   ['plugins', 'customization/plugins.md'],
   ['supported-sites', 'reference/supported-sites.md'],
+  ['site-plugin-development', 'reference/site-plugin-development.md'],
   ['sync', 'features/sync.md'],
   ['media', 'basics/media.md']
 ].map(async ([id, file]) => {
@@ -43,6 +44,7 @@ for (const [query, expected] of [
   ['ショートカット 追加', 'keyboard'], ['共通レイアウト', 'workspaces'],
   ['ImageViewURLReplace', 'media-url-rules'], ['シーケンス', 'user-commands'],
   ['サイトプラグイン', 'plugins'], ['パッチプラグイン', 'plugins'],
+  ['siki-site-plugin-sdk', 'site-plugin-development'], ['apiLevel', 'site-plugin-development'],
   ['あいもげ', 'supported-sites'], ['Google Drive', 'sync'],
   ['URLプレビュー', 'media']
 ]) {
