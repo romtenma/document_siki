@@ -15,7 +15,7 @@ IDは割り当て先を識別する名前です。末尾が似ていても、対
 
 引数の列は、定義に数値で記載されたユーザーパラメーター数だけを示します。「—」は引数不要の断定ではありません。この一覧は引数の型・順序・自動補完される対象までを定義するAPI仕様ではありません。
 
-[ユーザーコマンド](../customization/user-commands.md)で追加した操作やプラグインなどの実行時の追加は含みません。下表は準備版の定義から抽出した812件で、1.0.0正式版との照合はこれからです。横長の表は左右へスクロールして読めます。
+[ユーザーコマンド](../customization/user-commands.md)で追加した操作やプラグインなどの実行時の追加は含みません。下表は準備版の定義から抽出した820件で、1.0.0正式版との照合はこれからです。横長の表は左右へスクロールして読めます。
 
 ## 検索 {#commands-search}
 
@@ -99,7 +99,7 @@ IDは割り当て先を識別する名前です。末尾が似ていても、対
 | 上級設定切り替え | `core:advanced` | — | 動的 |
 | 5ch.net -&gt; 5ch.io ドメイン置換を実行 | `core:domain.replace.5ch.net_io.execute` | — | — |
 | メニューアイコンをアップデート | `core:create.iconset` | — | — |
-| イントロページを起動 | `core:appintro.open` | — | — |
+| 初期設定を開く | `core:appintro.open` | — | — |
 | リリースノートを表示 | `core:release-notes.open` | — | — |
 | Sikiのアップデートを確認 | `updater:check.server` | — | — |
 | 板の設定を開く | `settingwindow:open.sitesetting` | — | — |
@@ -222,6 +222,7 @@ IDは割り当て先を識別する名前です。末尾が似ていても、対
 | 一時表示を戻す | `tab:vflag.switch` | — | — |
 | フィルタセット | `filter:set.pp` | — | — |
 | 画像として保存 | `tab:capture.res` | — | — |
+| 優先表示フラグを設定 | `board:switch.order_flags` | — | — |
 | 今の表示を板の基本設定にする | `boardheader:overwrite` | — | — |
 | ヘッダ表示をリセット | `boardheader:reset` | — | — |
 | レス履歴から削除 | `reshistory:delete` | — | 動的 |
@@ -486,6 +487,9 @@ IDは割り当て先を識別する名前です。末尾が似ていても、対
 | 同じタブで開く | `uri:request.replace` | — | — |
 | 直後のタブで開く | `uri:request.next` | — | — |
 | 外部ブラウザで開く | `uri:open-external` | 1 | 動的 |
+| ドメインをカード表示の対象にする | `uri:link-preview.domain.add` | 1 | — |
+| ドメインをカード表示の対象から外す | `uri:link-preview.domain.remove` | 1 | — |
+| プレビューを再取得 | `uri:link-preview.refresh` | 1 | — |
 | 外部ブラウザで検索 | `uri:open-external.search` | 1 | — |
 | ブラウザビューで開く | `uri:open-browserview` | 1 | 動的 |
 | ブラウザビューで検索 | `uri:open-browserview.search` | 1 | — |
@@ -584,8 +588,6 @@ IDは割り当て先を識別する名前です。末尾が似ていても、対
 | 透明レスのグループを透明化切り替え | `thread:ng.transparent_group.toggle` | — | 動的 |
 | 画像サムネイル表示 | `thread:thumbnail.image` | — | 動的 |
 | 動画サムネイル表示 | `thread:thumbnail.movie` | — | 動的 |
-| サイトカード表示 | `thread:thumbnail.card` | — | 動的 |
-| Twitterサムネイル表示 | `thread:thumbnail.twit` | — | 動的 |
 | 次スレッド候補を開く | `thread:track` | — | — |
 | 画像URL非表示 | `thread:image.hide_url` | — | 動的 |
 | ツリー時のアンカー非表示 | `thread:anchor.omit` | — | 動的 |
@@ -743,6 +745,7 @@ IDは割り当て先を識別する名前です。末尾が似ていても、対
 | カーソルのあるスレを削除 | `board:cursor-request.delete` | — | — |
 | カーソルのあるスレを開いて新着へ移動 | `board:cursor-request.latest` | — | — |
 | カーソルのあるスレを開いて一番下へ移動 | `board:cursor-request.bottom` | — | — |
+| スレッド一覧の続きを読む | `board:load-more` | — | — |
 | 過去ログ切り替え | `board:logmode.switch` | — | — |
 | ログ表示をライブスレッドへ変更 | `board:logmode.live` | — | — |
 | ログ表示を過去スレッドへ変更 | `board:logmode.past` | — | — |
@@ -756,6 +759,10 @@ IDは割り当て先を識別する名前です。末尾が似ていても、対
 | 書き込み優先切り替え | `board:switch.upper_posted` | — | 動的 |
 | 書けないスレを下へ | `board:switch.drop` | — | 動的 |
 | 書けないスレを下へ(強制) | `board:switch.drop_force` | — | 動的 |
+| 書けないスレをそのままにする | `board:switch.drop_none` | — | 動的 |
+| 書けないスレを下へ移動 | `board:switch.drop_set` | — | 動的 |
+| 書けないスレを強制で下へ移動 | `board:switch.drop_force_set` | — | 動的 |
+| 優先表示をすべて解除 | `board:switch.upper_clear` | — | — |
 | 板情報の更新 | `board:settings.update` | — | — |
 | 落ちたスレッドを削除 | `board:log.clear.drop` | — | — |
 | 開いていないスレッドをすべて削除 | `board:log.clear.all` | — | — |
@@ -832,6 +839,7 @@ IDは割り当て先を識別する名前です。末尾が似ていても、対
 | 未読のお気に入りをすべて開く | `favorites:open.unread.all` | — | — |
 | お気に入りのスレッドをすべてコピー | `favorites:copy.urls` | — | — |
 | スレッド同期 | `sync:update` | — | 動的 |
+| クラウド同期を今すぐ実行 | `cloud:sync` | — | — |
 | Sync2ch設定 | `sync:setting` | — | — |
 
 ## スクロール {#commands-scroll}

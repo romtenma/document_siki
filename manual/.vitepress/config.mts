@@ -187,7 +187,7 @@ export default defineConfig({
             "link": "/customization/user-commands"
           },
           {
-            "text": "プラグインを使う",
+            "text": "サイトプラグイン・プラグイン",
             "link": "/customization/plugins"
           },
           {

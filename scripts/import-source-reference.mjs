@@ -139,7 +139,7 @@ description: 設定項目の説明・保存用ID・入力形式・定義上の�
 
 IDに含まれる \`siteedit.*.{id}\` は共通・サイト・板・スレッドで継承する設定です。一覧では通常の分類へまとめています。\`render.workspace.{id}\` はワークスペース、\`theme\` を含む項目はテーマなど、ほかのIDの範囲も項目によって異なります。すべてをサイト・板ごとに変えられるわけではありません。
 
-独立した編集画面の[AI](../features/ai.md)、[NGルール](../features/ng-and-mute.md)、[レススキン](../customization/response-skins.md)、[ユーザーコマンド](../customization/user-commands.md)、[プラグイン](../customization/plugins.md)などの内部項目は一覧外です。非表示条件付きの項目や、計算で追加する選択肢も含めて完全な全設定一覧ではありません。
+独立した編集画面の[AI](../features/ai.md)、[NGルール](../features/ng-and-mute.md)、[レススキン](../customization/response-skins.md)、[ユーザーコマンド](../customization/user-commands.md)、[サイトプラグイン・プラグイン](../customization/plugins.md)、[Google Drive 同期](../features/sync.md#google-drive)、URLプレビュー、あいもげアプリ連携などの内部項目は一覧外です。非表示条件付きの項目や、計算で追加する選択肢も含めて完全な全設定一覧ではありません。
 
 下表は準備版の画面定義から抽出しています。正式版の値と動作確認はこれからです。横長の表は左右へスクロールして読めます。
 

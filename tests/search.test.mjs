@@ -21,7 +21,11 @@ const documents = await Promise.all([
   ['keyboard', 'customization/keyboard.md'],
   ['workspaces', 'features/workspaces.md'],
   ['media-url-rules', 'reference/media-url-rules.md'],
-  ['user-commands', 'customization/user-commands.md']
+  ['user-commands', 'customization/user-commands.md'],
+  ['plugins', 'customization/plugins.md'],
+  ['supported-sites', 'reference/supported-sites.md'],
+  ['sync', 'features/sync.md'],
+  ['media', 'basics/media.md']
 ].map(async ([id, file]) => {
   const source = await fs.readFile(new URL(`../manual/${file}`, import.meta.url), 'utf8')
   return { id, text: parser.render(source.replace(/^---[\s\S]*?---/, '')).replace(/<[^>]+>/g, ' ') }
@@ -37,7 +41,10 @@ for (const [query, expected] of [
   ['保存ログ', 'log-search'], ['復元', 'backup'], ['SQLite', 'from-previous'],
   ['レススキン', 'response-skins'], ['全体要約', 'ai'],
   ['ショートカット 追加', 'keyboard'], ['共通レイアウト', 'workspaces'],
-  ['ImageViewURLReplace', 'media-url-rules'], ['シーケンス', 'user-commands']
+  ['ImageViewURLReplace', 'media-url-rules'], ['シーケンス', 'user-commands'],
+  ['サイトプラグイン', 'plugins'], ['パッチプラグイン', 'plugins'],
+  ['あいもげ', 'supported-sites'], ['Google Drive', 'sync'],
+  ['URLプレビュー', 'media']
 ]) {
   test(`「${query}」で${expected}を探せる`, () => {
     assert.ok(search.search(query).some(result => result.id === expected))

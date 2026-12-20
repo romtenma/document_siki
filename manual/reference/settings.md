@@ -15,7 +15,7 @@ description: 設定項目の説明・保存用ID・入力形式・定義上の�
 
 IDに含まれる `siteedit.*.{id}` は共通・サイト・板・スレッドで継承する設定です。一覧では通常の分類へまとめています。`render.workspace.{id}` はワークスペース、`theme` を含む項目はテーマなど、ほかのIDの範囲も項目によって異なります。すべてをサイト・板ごとに変えられるわけではありません。
 
-独立した編集画面の[AI](../features/ai.md)、[NGルール](../features/ng-and-mute.md)、[レススキン](../customization/response-skins.md)、[ユーザーコマンド](../customization/user-commands.md)、[プラグイン](../customization/plugins.md)などの内部項目は一覧外です。非表示条件付きの項目や、計算で追加する選択肢も含めて完全な全設定一覧ではありません。
+独立した編集画面の[AI](../features/ai.md)、[NGルール](../features/ng-and-mute.md)、[レススキン](../customization/response-skins.md)、[ユーザーコマンド](../customization/user-commands.md)、[サイトプラグイン・プラグイン](../customization/plugins.md)、[Google Drive 同期](../features/sync.md#google-drive)、URLプレビュー、あいもげアプリ連携などの内部項目は一覧外です。非表示条件付きの項目や、計算で追加する選択肢も含めて完全な全設定一覧ではありません。
 
 下表は準備版の画面定義から抽出しています。正式版の値と動作確認はこれからです。横長の表は左右へスクロールして読めます。
 
@@ -101,7 +101,7 @@ IDに含まれる `siteedit.*.{id}` は共通・サイト・板・スレッド�
 | サスペンド前に同期を行う | `user.system.sync.before_suspend` | checkbox | `false` | 同期設定／上級設定／再起動が必要 |
 | レジューム後に同期を行う | `user.system.sync.after_resume` | checkbox | `false` | 同期設定／上級設定／再起動が必要 |
 | 外部ブラウザで開く際のコマンドを設定できます<br>userコマンドを設定することで標準でchromeのシークレットモードで開く等の挙動に変更できます | `user.system.open_external_command` | command | `""` | 外部ブラウザ設定／上級設定 |
-| インラインURL設定<br>twitterやyoutube等のインラインで展開されるコンテンツをクリックしたときの挙動 | `user.system.inline_url_command` | select | `"uri:open-browserview"` | 外部ブラウザ設定 |
+| インラインURL設定<br>youtube等のインラインで展開されるコンテンツをクリックしたときの挙動 | `user.system.inline_url_command` | select | `"uri:open-browserview"` | 外部ブラウザ設定 |
 | 外部ブラウザで開くことの出来るURLのスキームのリスト<br> | `user.system.open_external_scheme` | textlist | `["http","https","ftp","ftps","steam","mms"]` | 外部ブラウザ設定／上級設定 |
 | デフォルトの検索エンジン設定<br>&lt;text&gt;の位置に検索文字列が入ります | `user.system.url.searchengine` | datalist | `"https://www.google.com/search?q=&lt;text&gt;"` | 検索 |
 | デフォルトのスレッド検索設定<br>&lt;text&gt;の位置に検索文字列が入ります | `user.system.url.searchthread` | datalist | `"https://ff5ch.syoboi.jp/?q=&lt;text&gt;"` | 検索 |
@@ -218,6 +218,7 @@ IDに含まれる `siteedit.*.{id}` は共通・サイト・板・スレッド�
 | ミニマップにプロットする対象 | `siteedit.render.{id}.thread.minimap_flags` | flags | 式による | ミニマップ |
 | ミニマップを左へ表示させる | `siteedit.render.{id}.thread.scrollbar_left` | checkbox | `false` | ミニマップ |
 | 最後にスレッド情報を表示 | `siteedit.render.{id}.thread.bottom_info` | select | `1` | 読み終えた後の動作 |
+| スレッド読了時に次スレッド候補を自動更新 | `siteedit.render.{id}.thread.bottom_info_autorefresh` | checkbox | `true` | 読み終えた後の動作 |
 | 次スレッド候補を表示<br>スレッドを読み終えた時最新のスレッドへ移動する | `siteedit.render.{id}.thread.track_auto` | select | 式による | 読み終えた後の動作 |
 | 名無し(標準で表示される名前欄)を置換する | `siteedit.render.{id}.thread.nanashi_replace` | checkbox | `false` | レス表示 |
 | 名無しの置換先 | `siteedit.render.{id}.thread.nanashi_default` | text | `""` | レス表示 |
@@ -240,11 +241,12 @@ IDに含まれる `siteedit.*.{id}` は共通・サイト・板・スレッド�
 | URLの一部をマウスで選択する際に同時に押す必要のあるキー | `user.interface.thread.select_modifier` | select | `"alt"` | スレッド共通設定／上級設定 |
 | 人気や返信フィルタの表示方法 | `user.interface.thread.filter_indication` | select | `"tree"` | スレッド共通設定 |
 | 自分のレスフィルタの表示方法 | `user.interface.thread.filter_myres_indication` | select | `"tree"` | スレッド共通設定 |
-| URI内のエンコードされた部分を読めるようにする | `user.gpbc.thread.decode_uri_encoded` | checkbox | `true` | レス表示／上級設定／再起動が必要 |
-| 国際化ドメインで表されたURLをリンクとして表示する | `user.gpbc.thread.decode_uri_idn` | checkbox | `false` | レス表示／上級設定／再起動が必要 |
-| URI内のピュニコード部分を読めるようにする | `user.gpbc.thread.decode_uri_punycode` | checkbox | `true` | レス表示／上級設定／再起動が必要 |
+| 返信ツリーの折りたたみを有効にする<br>オフにすると、返信ツリーの折りたたみ操作やメニュー項目を表示しません | `user.interface.thread.reply_tree_collapse` | checkbox | `true` | スレッド共通設定 |
 | &#96;&#96;&#96;で囲われた領域をコードとして扱う | `user.gpbc.thread.code_block` | checkbox | `true` | レス表示 |
-| http://の無いドメインをリンクとして扱うトップレベルドメインの設定<br>xxx.yyy.comのようなドメインのみの文字には反応せず、xxx.yyy.com/zzzzのようにスラッシュの入っているものが対象です | `user.gpbc.thread.domain_httplize` | datalist | `""` | レス表示／上級設定／再起動が必要 |
+| URI内のエンコードされた部分を読めるようにする | `user.gpbc.thread.decode_uri_encoded` | checkbox | `true` | URL表示／上級設定／再起動が必要 |
+| 国際化ドメインで表されたURLをリンクとして表示する | `user.gpbc.thread.decode_uri_idn` | checkbox | `false` | URL表示／上級設定／再起動が必要 |
+| URI内のピュニコード部分を読めるようにする | `user.gpbc.thread.decode_uri_punycode` | checkbox | `true` | URL表示／上級設定／再起動が必要 |
+| http://の無いドメインをリンクとして扱うトップレベルドメインの設定<br>xxx.yyy.comのようなドメインのみの文字には反応せず、xxx.yyy.com/zzzzのようにスラッシュの入っているものが対象です | `user.gpbc.thread.domain_httplize` | datalist | `""` | URL表示／上級設定／再起動が必要 |
 | レスのID色を変更するID数(第一段階) | `user.interface.thread.id_colored1` | number | `5` | IDのカウント表示 |
 | レスのID色を変更するID数(第二段階) | `user.interface.thread.id_colored2` | number | `10` | IDのカウント表示 |
 | レスのID色を変更するID数(第三段階) | `user.interface.thread.id_colored3` | number | `15` | IDのカウント表示 |
@@ -288,7 +290,7 @@ IDに含まれる `siteedit.*.{id}` は共通・サイト・板・スレッド�
 
 | 項目・説明 | 保存用ID | 入力形式 | 入力欄の初期値 | 補足 |
 | --- | --- | --- | --- | --- |
-| BBSMENUのリスト<br>複数のURLを設定できます<br> | `user.gpbc.bbsmenu.list` | textlist | `[]` | BBSMenu |
+| 板一覧の取得元 URL（複数登録できます） | `user.gpbc.bbsmenu.list` | textlist | `[]` | BBSMenu |
 | BBSMENU Headline Filter | `user.system.bbsmenu.filter_headlines` | checkbox | `true` | BBSMenu |
 
 ## 通知 {#settings-notify}
@@ -472,9 +474,8 @@ IDに含まれる `siteedit.*.{id}` は共通・サイト・板・スレッド�
 | ぼかし | `theme.{id}.effect.boardTextShadowBlur` | number | `2` | エフェクト／上級設定 |
 | 縁取りの幅 | `theme.{id}.effect.boardTextShadowWeight` | number | `0.5` | エフェクト／上級設定 |
 | ロード中の背景効果 | `theme.{id}.effect.loadingFilter` | select | `"opacity(70%)"` | エフェクト／上級設定 |
-| ツイッター埋め込みのテーマ | `theme.{id}.value.twitter_theme` | select | `0` | エフェクト |
 | ミニマップの幅 | `theme.{id}.size.minimapWidth` | number | `30` | サイズ |
-| ミニマップの点の大きさ | `theme.{id}.value.minimapPointSize` | number | `4` | サイズ |
+| ミニマップの標準的な点の大きさ(px)。幅に収まらない場合は隣り合う種類の列をまとめて表示します | `theme.{id}.value.minimapPointSize` | number | `4` | サイズ |
 | スレッドのスクロールバーの幅 | `theme.{id}.size.threadScrollbarWidth` | number | `10` | サイズ |
 | 書き込み欄の文字サイズ | `theme.{id}.size.postbody` | number | `14` | サイズ |
 | 書き込み欄ヘッダの文字サイズ | `theme.{id}.size.postheader` | number | `12` | サイズ |
