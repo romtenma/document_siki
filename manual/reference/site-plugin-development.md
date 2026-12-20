@@ -164,7 +164,7 @@ SDK のバージョンは `<apiVersion>.<apiLevel>.<修正>`（例：`1.3.0` は
 | `apiLevel` | 追加された主な機能 |
 | --- | --- |
 | `1`（既定） | 基本の閲覧 API（`resolveUrl` / `buildUrl` / `getBoardInfo` / `getThreadList` / `getThread` / `getArchive`）、一覧の続き読込、スレッド部分取得・窓、ログイン、書き込み・評価・独自操作、パッチプラグイン |
-| `2` | BBSMenu 供給（`siki.bbsmenu` 宣言および `SitePlugin.getBoards(ctx)`） |
+| `2` | BBSMenu 供給（`siki.bbsmenu` 宣言および `SitePlugin.getBoards(ctx)`。どちらも `siki-site validate` が `siki.apiLevel: 2` 以上を要求します） |
 | `3` | `PostContext.getCookie(url, name)`（非 HttpOnly Cookie の取得。Double Submit Cookie 方式の CSRF ヘッダ向け） |
 
 実行中の Siki の対応レベルは `ctx.hostApiLevel` で確認できます。古い Siki でも動作させつつ新機能を任意利用したい場合は、`siki.apiLevel` を上げずに `ctx.hostApiLevel` で分岐してください。
@@ -267,7 +267,7 @@ SDK のバージョンは `<apiVersion>.<apiLevel>.<修正>`（例：`1.3.0` は
 | `@romtenma/siki-site-plugin-sdk/numbering` | レス番号を持たないサイトで `postId` から連番を振る `numberPosts` |
 | `@romtenma/siki-site-plugin-sdk/anchor` | `>>n` 以外の引用や独自レス番号を Siki のアンカーにする `postAnchor(n, html)` |
 | `@romtenma/siki-site-plugin-sdk/bbs2ch` | 2ch 互換サイト向け部品（`SETTING.TXT` / `subject.txt` / dat 差分取得、`bbs.cgi` 投稿） |
-| `@romtenma/siki-site-plugin-sdk/testing` | ユニットテスト用ヘルパー（`createTestContext`, `readManifest`, `runResolveUrl`, `runThreadList`, `runThread`, `runArchive`, `runReply`, `runCreateThread`, `runVote`, `runAction`） |
+| `@romtenma/siki-site-plugin-sdk/testing` | ユニットテスト用ヘルパー（`createTestContext`, `readManifest`, `runResolveUrl`, `runThreadList`, `runThread`, `runArchive`, `runBoards`, `runReply`, `runCreateThread`, `runVote`, `runAction`） |
 
 ## 書き込み API（`post`） {#writing-api}
 
