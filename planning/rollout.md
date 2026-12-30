@@ -51,9 +51,9 @@ VitePressにはブラウザ内の全文検索とGitHub Pages向けの公開手�
 
 工程5に向けた準備版の操作確認は[ローカル操作の実機確認](verification/local-operations.md)に記録しています。キー・ワークスペース・レススキン・ローカル板の確認を進めましたが、正式版と各OS、外部サービスの確認は未完了です。
 
-GitHub ActionsからGitHub Pagesへ配置するワークフローを用意しました。リポジトリは https://github.com/romtenma/document_siki 、公開先は https://romtenma.github.io/document_siki/ です。独自ドメインは使用しません。1.0.0での最終確認が完了するまでは、作成中の表記と `noindex, nofollow` を維持して公開します。
+GitHub ActionsからGitHub Pagesへ配置するワークフローを用意しました。リポジトリは https://github.com/romtenma/document_siki 、公開先は独自ドメインの https://docs.sikiapp.net/ です。https://romtenma.github.io/document_siki/ へのアクセスは独自ドメインへ転送されます。1.0.0での最終確認が完了するまでは、作成中の表記を維持して公開します。検索エンジン向けの `noindex, nofollow` は2026-12-31に解除しました。
 
-1. ownerは `romtenma`、リポジトリ名は `document_siki`、可視性はPublic、公開ブランチは `main` です。ローカルの `origin` に同リポジトリを設定しました。baseパスは `/document_siki/` です。
+1. ownerは `romtenma`、リポジトリ名は `document_siki`、可視性はPublic、公開ブランチは `main` です。ローカルの `origin` に同リポジトリを設定しました。baseパスは、公開用ビルドでは `/`（`deploy.yml` の `MANUAL_BASE_PATH` で指定）、ローカルの既定値では `/document_siki/` です。
 2. Pagesの公開元にGitHub Actionsを指定します。
 3. PRでは依存のインストール、原稿の検査、内部リンクと画像参照の検査、サイトビルドを行います。PRのビルド成功だけでは公開しません。
 4. `.github/workflows/deploy.yml` は `main` へのpushまたは手動実行で検査・ビルドし、成功した成果物だけを `github-pages` 環境へ配置します。公開対象は `manual/.vitepress/dist/` のみです。準備版の公開と正式版での確認完了を区別し、確認前に作成中の表記を削除しません。
@@ -83,7 +83,7 @@ PRごとのブラウザプレビューを別サービスで自動公開する構
 | 事項 | 現状・扱い |
 | --- | --- |
 | GitHub上のリポジトリURLとowner | `romtenma/document_siki`（Public）、`origin`を設定済み |
-| 公開URLと独自ドメイン | `https://romtenma.github.io/document_siki/`、baseは `/document_siki/`、独自ドメインなし |
+| 公開URLと独自ドメイン | `https://docs.sikiapp.net/`（独自ドメイン）、公開用ビルドのbaseは `/` |
 | VitePressの採用 | 1.6.4を採用。試作結果と今後の更新方針を記録済み |
 | 1.0.0の最終仕様 | 準備版で執筆し、変更追跡と正式版での再確認を行う |
 | OS別の操作確認環境 | 執筆対象ごとに確認できた環境と未確認範囲を記録する |

@@ -14,7 +14,6 @@ export default defineConfig({
   cleanUrls: false,
   lastUpdated: false,
   head: [
-    ['meta', { name: 'robots', content: 'noindex, nofollow' }],
     ['meta', { name: 'theme-color', content: '#227bc4' }],
     ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}images/siki.svg` }]
   ],
