@@ -25,8 +25,8 @@ Sikiは、本体に内蔵されたサイト対応と、外部から導入する*
 
 多くの掲示板は[サイトプラグイン](../customization/plugins.md)として提供されています。初期設定の「読むサイト」、Welcomeタブの「追加できるサイト」、設定の「BBSMenu」→「サイトプラグイン」の「登録一覧」タブから導入でき、再起動せずすぐに使えます。
 
-- **初期設定で既定選択される主なサイト**：おーぷん２ちゃんねる、したらば掲示板、まちBBS、ふたば☆ちゃんねる、BBS.JPNKN.COM、エッヂ（`bbs.eddibb.cc`）、オルグ（`kenmo.org` / `00c.org`）、ぷにぷに（`bbs.punipuni.eu`）、薄荷飴（`ame.hacca.jp`）、5chスレタイ検索（`ff5ch.syoboi.jp`）
-- **そのほか登録一覧にある主なサイト**：爆サイ.com、ガールズちゃんねる、あにまん掲示板、2.5ちゃんねる、GitHub Issues、Talk、futakuro、4chan、Hacker News、STEAM Community、Reddit（閲覧にログインが必要、返信投稿は対象外）、おっちゃんねる、ホストラブ、にじげんピンクダーク、ニコニコ大百科、好き嫌い.com、明和水産、たぬき掲示板（`2ch2.net`）など
+- **初期設定で既定選択されるサイト**：したらば掲示板、まちBBS、ふたば☆ちゃんねる、BBS.JPNKN.COM、エッヂ（`bbs.eddibb.cc`）、オルグ（`kenmo.org` / `00c.org`）、ぷにぷに（`bbs.punipuni.eu`）、5chスレタイ検索（`ff5ch.syoboi.jp`）
+- **そのほか登録一覧にある主なサイト**：おーぷん２ちゃんねる、薄荷飴（`ame.hacca.jp`）、爆サイ.com、ガールズちゃんねる、あにまん掲示板、2.5ちゃんねる、GitHub Issues、Talk、futakuro、4chan、Hacker News、STEAM Community、Reddit（閲覧にログインが必要、返信投稿は対象外）、おっちゃんねる、ホストラブ、にじげんピンクダーク、ニコニコ大百科、好き嫌い.com、明和水産、たぬき掲示板（`2ch2.net`）など
 
 登録一覧の対応サイトや書き込み機能は随時更新されます。最新の対応状況と詳細（対応ドメイン・書き込みの可否・BBSMenu対応）は、設定の「BBSMenu」→「サイトプラグイン」の「登録一覧」タブで確認してください。
 
